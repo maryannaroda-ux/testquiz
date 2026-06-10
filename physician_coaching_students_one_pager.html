@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physician Coaching for Medical Students</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,900;1,600;1,900&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f0eb;
+    --navy: #1a2744;
+    --teal: #1a7f72;
+    --teal-light: #e6f4f2;
+    --amber: #d4793a;
+    --amber-light: #fdf0e6;
+    --lilac: #7b6fa0;
+    --lilac-light: #eeecf5;
+    --white: #ffffff;
+    --gray: #5e6475;
+    --light-line: #e2ddd8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--bg);
+    color: var(--navy);
+    width: 850px;
+    margin: 0 auto;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--navy);
+    padding: 48px 56px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header-dots {
+    position: absolute;
+    top: 0; right: 0;
+    width: 300px; height: 300px;
+    opacity: 0.07;
+    background-image: radial-gradient(circle, #ffffff 1.5px, transparent 1.5px);
+    background-size: 22px 22px;
+  }
+  .header-arc {
+    position: absolute;
+    bottom: -80px; right: -80px;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    border: 40px solid rgba(26, 127, 114, 0.25);
+  }
+
+  .header-tag {
+    display: inline-block;
+    background: rgba(26,127,114,0.25);
+    color: #5fd4c4;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+  }
+  .header h1 {
+    font-family: 'Fraunces', serif;
+    font-size: 44px;
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.1;
+    max-width: 500px;
+    position: relative;
+    z-index: 1;
+  }
+  .header h1 em {
+    font-style: italic;
+    color: #5fd4c4;
+  }
+  .header-sub {
+    font-size: 14.5px;
+    color: rgba(255,255,255,0.6);
+    margin-top: 16px;
+    line-height: 1.65;
+    max-width: 480px;
+    font-weight: 300;
+    position: relative;
+    z-index: 1;
+  }
+  .header-sub strong { color: rgba(255,255,255,0.85); font-weight: 500; }
+
+  /* REALITY CHECK BANNER */
+  .reality-bar {
+    background: var(--amber);
+    padding: 18px 56px;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+  }
+  .reality-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.75);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .reality-stats {
+    display: flex;
+    gap: 0;
+    flex: 1;
+  }
+  .reality-stat {
+    flex: 1;
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.2);
+    padding: 0 16px;
+  }
+  .reality-stat:last-child { border-right: none; }
+  .reality-stat .rnum {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1;
+  }
+  .reality-stat .rdesc {
+    font-size: 10.5px;
+    color: rgba(255,255,255,0.8);
+    margin-top: 3px;
+    line-height: 1.35;
+  }
+
+  /* BODY GRID */
+  .body {
+    padding: 40px 56px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 26px 26px 22px;
+    position: relative;
+    overflow: hidden;
+  }
+  .card.full { grid-column: 1 / -1; }
+  .card.teal { border-top: 3px solid var(--teal); }
+  .card.amber { border-top: 3px solid var(--amber); }
+  .card.lilac { border-top: 3px solid var(--lilac); }
+  .card.navy-fill {
+    background: var(--navy);
+    border-top: none;
+  }
+
+  .card-eyebrow {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .card.teal .card-eyebrow { color: var(--teal); }
+  .card.amber .card-eyebrow { color: var(--amber); }
+  .card.lilac .card-eyebrow { color: var(--lilac); }
+  .card.navy-fill .card-eyebrow { color: rgba(255,255,255,0.45); }
+
+  .card h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 16px;
+    line-height: 1.25;
+  }
+  .card.navy-fill h2 { color: var(--white); }
+
+  /* BENEFIT ROWS */
+  .benefit {
+    display: flex;
+    gap: 13px;
+    margin-bottom: 13px;
+    align-items: flex-start;
+  }
+  .benefit:last-child { margin-bottom: 0; }
+  .benefit-dot {
+    width: 28px; height: 28px;
+    border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .teal .benefit-dot { background: var(--teal-light); }
+  .amber .benefit-dot { background: var(--amber-light); }
+  .lilac .benefit-dot { background: var(--lilac-light); }
+
+  .benefit-text {
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+  .benefit-text strong { color: var(--navy); font-weight: 600; }
+
+  /* STAT PILL ROW */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 4px;
+  }
+  .stat-pill {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    padding: 16px 14px;
+    text-align: center;
+  }
+  .stat-pill .snum {
+    font-family: 'Fraunces', serif;
+    font-size: 30px;
+    font-weight: 900;
+    color: #5fd4c4;
+    line-height: 1;
+  }
+  .stat-pill .sdesc {
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+    margin-top: 5px;
+    line-height: 1.4;
+  }
+
+  /* WHAT COACHING IS / ISN'T */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 4px;
+  }
+  .compare-col h3 {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid;
+  }
+  .compare-col.is h3 { color: var(--teal); border-color: var(--teal); }
+  .compare-col.not h3 { color: #c0392b; border-color: #e8c5c2; }
+
+  .compare-item {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    margin-bottom: 8px;
+    font-size: 12.5px;
+    color: var(--gray);
+    line-height: 1.45;
+  }
+  .compare-item .ci { font-size: 13px; flex-shrink: 0; margin-top: 1px; }
+
+  /* QUOTE CARD */
+  .quote-card {
+    background: var(--teal);
+    border-radius: 14px;
+    padding: 28px 32px;
+    grid-column: 1 / -1;
+    position: relative;
+    overflow: hidden;
+  }
+  .quote-card::after {
+    content: '"';
+    position: absolute;
+    right: 24px; top: -10px;
+    font-family: 'Fraunces', serif;
+    font-size: 110px;
+    color: rgba(255,255,255,0.1);
+    line-height: 1;
+  }
+  .quote-card p {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--white);
+    line-height: 1.6;
+    max-width: 580px;
+    position: relative;
+    z-index: 1;
+  }
+  .quote-card cite {
+    display: block;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-style: normal;
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.5px;
+    margin-top: 12px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* CHIPS */
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 12px;
+  }
+  .chip {
+    border-radius: 20px;
+    padding: 5px 13px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .chip.teal { background: var(--teal-light); color: var(--teal); }
+  .chip.amber { background: var(--amber-light); color: var(--amber); }
+  .chip.lilac { background: var(--lilac-light); color: var(--lilac); }
+
+  hr.divider {
+    border: none;
+    border-top: 1px solid var(--light-line);
+    margin: 14px 0;
+  }
+
+  /* FOOTER */
+  .footer {
+    background: var(--navy);
+    padding: 24px 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-left {
+    font-family: 'Fraunces', serif;
+    font-size: 19px;
+    font-style: italic;
+    color: var(--white);
+    line-height: 1.35;
+  }
+  .footer-left span { color: #5fd4c4; }
+  .footer-right {
+    font-size: 10px;
+    color: rgba(255,255,255,0.35);
+    text-align: right;
+    line-height: 1.6;
+    max-width: 270px;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-dots"></div>
+  <div class="header-arc"></div>
+  <div class="header-tag">For Medical Students · Orientation Edition</div>
+  <h1>The Best Investment<br>You'll Make in<br><em>Medical School</em></h1>
+  <p class="header-sub">Medical school trains you to care for patients. Coaching helps you <strong>care for yourself</strong> — and become the kind of physician you actually want to be. Here's what the evidence shows.</p>
+</div>
+
+<!-- REALITY BANNER -->
+<div class="reality-bar">
+  <div class="reality-label">The Reality<br>Check</div>
+  <div class="reality-stats">
+    <div class="reality-stat">
+      <div class="rnum">37%</div>
+      <div class="rdesc">of medical students experience burnout (meta-analysis, 26,824 students)</div>
+    </div>
+    <div class="reality-stat">
+      <div class="rnum">70%</div>
+      <div class="rdesc">of medical students experience imposter syndrome at some point in training</div>
+    </div>
+    <div class="reality-stat">
+      <div class="rnum">67%</div>
+      <div class="rdesc">of coached fellows felt they had NOT achieved work-life balance before coaching</div>
+    </div>
+    <div class="reality-stat">
+      <div class="rnum">600%</div>
+      <div class="rdesc">estimated ROI of professional coaching across industries (Harvard Business Review)</div>
+    </div>
+  </div>
+</div>
+
+<!-- BODY -->
+<div class="body">
+
+  <!-- CARD: Well-being outcomes -->
+  <div class="card teal">
+    <div class="card-eyebrow">Well-Being & Resilience</div>
+    <h2>Coaching Builds You Up<br>Before Burnout Takes Hold</h2>
+    <div class="benefit">
+      <div class="benefit-dot">🌱</div>
+      <div class="benefit-text"><strong>Self-compassion & flourishing:</strong> A 2025 RCT of 390 medical students across 7 institutions found that web-based group coaching significantly improved self-compassion and flourishing scores compared to controls.</div>
+    </div>
+    <div class="benefit">
+      <div class="benefit-dot">💪</div>
+      <div class="benefit-text"><strong>Burnout starts in medical school</strong> — not residency, not attending-hood. Intervening early is the evidence-based strategy for a sustainable career.</div>
+    </div>
+    <div class="benefit">
+      <div class="benefit-dot">🎯</div>
+      <div class="benefit-text"><strong>Imposter syndrome dropped significantly</strong> in coached female residents in a 2022 JAMA study, alongside reduced emotional exhaustion and increased self-compassion.</div>
+    </div>
+  </div>
+
+  <!-- CARD: Identity & Competency -->
+  <div class="card amber">
+    <div class="card-eyebrow">Identity & Clinical Growth</div>
+    <h2>Become the Physician<br>You're Meant to Be — Faster</h2>
+    <div class="benefit">
+      <div class="benefit-dot">🩺</div>
+      <div class="benefit-text"><strong>Clinical competency + identity formation:</strong> Research shows coaching is a critical tool for helping students think, act, and feel like a physician — two outcomes that are deeply intertwined.</div>
+    </div>
+    <div class="benefit">
+      <div class="benefit-dot">🏥</div>
+      <div class="benefit-text"><strong>Real-world outcomes include:</strong> improved surgical skill proficiency, clinical competency gains, stronger professional identity, and better specialty fit decisions.</div>
+    </div>
+    <div class="benefit">
+      <div class="benefit-dot">🔑</div>
+      <div class="benefit-text"><strong>Coaching builds self-regulated learning</strong> — the habit of reflecting on your own growth — a skill that compounds over an entire career of lifelong learning.</div>
+    </div>
+  </div>
+
+  <!-- QUOTE CARD -->
+  <div class="quote-card">
+    <p>Trusting relationships can moderate the risk and vulnerability inherent in a hierarchical medical education system — allowing coaching conversations to focus on promotion of self-regulated learning and fostering skills for lifelong learning.</p>
+    <cite>— Perspectives on Medical Education, Coaching to Promote Clinical Competency & Professional Identity Formation</cite>
+  </div>
+
+  <!-- CARD: Navy stats -->
+  <div class="card navy-fill full">
+    <div class="card-eyebrow">What the Research Shows</div>
+    <h2>Evidence Across the Continuum</h2>
+    <div class="stat-row">
+      <div class="stat-pill">
+        <div class="snum">14</div>
+        <div class="sdesc">peer-reviewed studies in the 2023 PLoS ONE systematic review — all showed coaching improved at least one wellness outcome</div>
+      </div>
+      <div class="stat-pill">
+        <div class="snum">22%</div>
+        <div class="sdesc">drop in burnout among coached physicians in one RCT, vs. a 2.5% increase in the control group (AAMC)</div>
+      </div>
+      <div class="stat-pill">
+        <div class="snum">100%</div>
+        <div class="sdesc">of coached ID fellows said they would recommend coaching to peers — and reported better career-life goal alignment</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD: What coaching IS / ISN'T -->
+  <div class="card teal">
+    <div class="card-eyebrow">Clearing Up the Confusion</div>
+    <h2>What Coaching Actually Is</h2>
+    <div class="compare-grid">
+      <div class="compare-col is">
+        <h3>✓ Coaching IS</h3>
+        <div class="compare-item"><span class="ci">→</span> A forward-focused partnership built on your goals</div>
+        <div class="compare-item"><span class="ci">→</span> A confidential space to think out loud</div>
+        <div class="compare-item"><span class="ci">→</span> Questions that help you find your own answers</div>
+        <div class="compare-item"><span class="ci">→</span> Support for career clarity, boundaries, and burnout prevention</div>
+      </div>
+      <div class="compare-col not">
+        <h3>✗ Coaching is NOT</h3>
+        <div class="compare-item"><span class="ci">→</span> Therapy or mental health treatment</div>
+        <div class="compare-item"><span class="ci">→</span> Evaluation or assessment of your performance</div>
+        <div class="compare-item"><span class="ci">→</span> Advice-giving or being told what to do</div>
+        <div class="compare-item"><span class="ci">→</span> A sign that something is wrong with you</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD: What you'll gain -->
+  <div class="card lilac">
+    <div class="card-eyebrow">What You'll Walk Away With</div>
+    <h2>Skills That Last a Career</h2>
+    <p style="font-size:13px; color:var(--gray); line-height:1.6; margin-bottom:14px;">Coached students and trainees consistently report gains in areas medical school doesn't formally teach:</p>
+    <div class="chip-row">
+      <span class="chip teal">Self-awareness</span>
+      <span class="chip teal">Boundary setting</span>
+      <span class="chip teal">Career clarity</span>
+      <span class="chip amber">Resilience</span>
+      <span class="chip amber">Imposter syndrome tools</span>
+      <span class="chip amber">Work-life integration</span>
+      <span class="chip lilac">Communication skills</span>
+      <span class="chip lilac">Leadership presence</span>
+      <span class="chip lilac">Lifelong learning habits</span>
+    </div>
+    <hr class="divider">
+    <p style="font-size:12px; color:var(--gray); line-height:1.55;">The AMA's ChangeMedEd initiative and the Coalition for Physician Accountability both <strong>formally recommend coaching</strong> as a key strategy for supporting medical trainees — especially during difficult transitions like starting residency.</p>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-left">You chose medicine to <span>make a difference.</span><br>Coaching helps you stay in the game to do it.</div>
+  <div class="footer-right">Sources: PLoS ONE 2023 · JAMA 2022 · PLoS ONE 2025 RCT · AAMC 2024 · Perspectives on Medical Education · AMA ChangeMedEd · Journal of Medical Education 2024. For medical students, residents, and early-career physicians.</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Handoff — Physician Wellness Assessment</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1f3c;
+    --teal: #0a7c6e;
+    --teal-light: #e6f4f2;
+    --gold: #c9a84c;
+    --gold-light: #fdf6e8;
+    --cream: #faf8f4;
+    --white: #ffffff;
+    --gray: #5a6272;
+    --border: #e4e1db;
+    --gray-light: #f0eee9;
+    --success: #1a7f46;
+    --success-light: #e8f5ee;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    min-height: 100vh;
+  }
+
+  /* TOP BAR */
+  .top-bar {
+    background: var(--navy);
+    padding: 14px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .top-bar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .top-bar-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+  .top-bar-label {
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    font-weight: 400;
+  }
+  .top-bar-label strong { color: var(--white); font-weight: 500; }
+  .top-bar-actions { display: flex; gap: 10px; align-items: center; }
+  .btn-sm {
+    padding: 7px 16px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.15s;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: transparent;
+    color: rgba(255,255,255,0.8);
+  }
+  .btn-sm:hover { background: rgba(255,255,255,0.08); color: var(--white); }
+  .btn-sm.primary {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: var(--white);
+  }
+  .btn-sm.primary:hover { background: #0a6e62; }
+
+  /* HERO */
+  .hero {
+    padding: 56px 32px 40px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .from-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gold-light);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 20px;
+    padding: 5px 14px 5px 10px;
+    font-size: 12px;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+  .from-badge-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 900;
+    color: var(--navy);
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+  .hero h1 em { font-style: italic; color: var(--teal); }
+  .hero-sub {
+    font-size: 15px;
+    color: var(--gray);
+    max-width: 520px;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* LAYOUT */
+  .page-body {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 32px 64px;
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 28px;
+    align-items: start;
+  }
+
+  /* PREVIEW PANE */
+  .preview-pane {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .preview-header {
+    background: var(--gray-light);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .browser-dots { display: flex; gap: 5px; }
+  .browser-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+  }
+  .browser-dot.r { background: #ff5f57; }
+  .browser-dot.y { background: #febc2e; }
+  .browser-dot.g { background: #28c840; }
+  .browser-url {
+    flex: 1;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 12px;
+    font-size: 11.5px;
+    color: var(--gray);
+    font-family: monospace;
+  }
+  .preview-frame {
+    width: 100%;
+    height: 520px;
+    border: none;
+    display: block;
+    transform-origin: top left;
+  }
+  .preview-footer {
+    background: var(--gray-light);
+    border-top: 1px solid var(--border);
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .preview-note { font-size: 11.5px; color: var(--gray); }
+  .btn-open {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--teal);
+    background: var(--teal-light);
+    border: 1px solid rgba(10,124,110,0.2);
+    border-radius: 6px;
+    padding: 5px 12px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.15s;
+  }
+  .btn-open:hover { background: #d0ece9; }
+
+  /* SIDEBAR */
+  .sidebar { display: flex; flex-direction: column; gap: 16px; }
+
+  .info-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 20px 18px;
+  }
+  .info-card-label {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 12px;
+  }
+  .info-card h3 {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .info-card p {
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 1.65;
+  }
+
+  /* FEATURE LIST */
+  .feature-list { list-style: none; display: flex; flex-direction: column; gap: 9px; margin-top: 4px; }
+  .feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 1.5;
+  }
+  .feature-check {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--teal-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .feature-check svg { width: 10px; height: 10px; stroke: var(--teal); stroke-width: 2.5; }
+
+  /* PLATFORMS */
+  .platform-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .platform-chip {
+    background: var(--gray-light);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 12px;
+    color: var(--navy);
+    font-weight: 500;
+    text-align: center;
+  }
+
+  /* STEPS */
+  .steps { display: flex; flex-direction: column; gap: 12px; margin-top: 4px; }
+  .step-row { display: flex; gap: 12px; align-items: flex-start; }
+  .step-num {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .step-text { font-size: 13px; color: var(--gray); line-height: 1.6; }
+  .step-text strong { color: var(--navy); font-weight: 500; }
+
+  /* CODE BLOCK */
+  .code-wrap {
+    background: var(--navy);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 4px;
+  }
+  .code-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .code-bar-label { font-size: 11px; color: rgba(255,255,255,0.4); font-family: monospace; }
+  .btn-copy {
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 5px;
+    padding: 3px 10px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.15s;
+  }
+  .btn-copy:hover { background: rgba(255,255,255,0.08); color: var(--white); }
+  .btn-copy.copied { background: var(--success); border-color: var(--success); color: var(--white); }
+  .code-body {
+    padding: 12px 14px;
+    font-family: monospace;
+    font-size: 12px;
+    color: #a8d8cf;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+
+  /* CTA CARD */
+  .cta-card {
+    background: var(--navy);
+    border-radius: 14px;
+    padding: 22px 20px;
+    text-align: center;
+  }
+  .cta-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-style: italic;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  .cta-card p {
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 16px;
+    line-height: 1.6;
+  }
+  .btn-download {
+    display: block;
+    background: var(--teal);
+    border: none;
+    border-radius: 9px;
+    padding: 11px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--white);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.15s;
+    text-decoration: none;
+    width: 100%;
+  }
+  .btn-download:hover { background: #0a6e62; }
+
+  /* SUCCESS TOAST */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--success);
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 10px 22px;
+    border-radius: 24px;
+    transition: transform 0.3s ease;
+    z-index: 999;
+    white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 700px) {
+    .page-body { grid-template-columns: 1fr; padding: 0 16px 48px; }
+    .hero { padding: 36px 16px 28px; }
+    .top-bar { padding: 12px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="top-bar-left">
+    <div class="top-bar-dot"></div>
+    <div class="top-bar-label"><strong>Physician Wellness Quiz</strong> — ready to embed</div>
+  </div>
+  <div class="top-bar-actions">
+    <button class="btn-sm" onclick="copyEmbed()">Copy embed code</button>
+    <button class="btn-sm primary" onclick="downloadQuiz()">Download file</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="from-badge"><div class="from-badge-dot"></div> Shared for your team</div>
+  <h1>Your quiz is <em>ready to go.</em><br>Here's everything you need.</h1>
+  <p class="hero-sub">This page has the live preview, embed instructions, and the file your web team needs to get it live — all in one place.</p>
+</div>
+
+<!-- BODY -->
+<div class="page-body">
+
+  <!-- PREVIEW PANE -->
+  <div>
+    <div class="preview-pane">
+      <div class="preview-header">
+        <div class="browser-dots">
+          <div class="browser-dot r"></div>
+          <div class="browser-dot y"></div>
+          <div class="browser-dot g"></div>
+        </div>
+        <div class="browser-url">yourwebsite.com/wellness-assessment</div>
+      </div>
+      <iframe class="preview-frame" id="quiz-frame" srcdoc="" title="Quiz preview"></iframe>
+      <div class="preview-footer">
+        <span class="preview-note">Live preview — fully interactive</span>
+        <button class="btn-open" onclick="openFullPreview()">Open full screen ↗</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+
+    <!-- WHAT'S INSIDE -->
+    <div class="info-card">
+      <div class="info-card-label">What's included</div>
+      <ul class="feature-list">
+        <li class="feature-item">
+          <div class="feature-check"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3"/></svg></div>
+          3-section self-assessment quiz
+        </li>
+        <li class="feature-item">
+          <div class="feature-check"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3"/></svg></div>
+          Email + specialty capture gate
+        </li>
+        <li class="feature-item">
+          <div class="feature-check"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3"/></svg></div>
+          4 personalized coaching profiles
+        </li>
+        <li class="feature-item">
+          <div class="feature-check"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3"/></svg></div>
+          Score breakdown with visual bars
+        </li>
+        <li class="feature-item">
+          <div class="feature-check"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3"/></svg></div>
+          "Book a call" CTA on results page
+        </li>
+        <li class="feature-item">
+          <div class="feature-check"><svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3"/></svg></div>
+          Single self-contained HTML file
+        </li>
+      </ul>
+    </div>
+
+    <!-- HOW TO EMBED -->
+    <div class="info-card">
+      <div class="info-card-label">How to embed</div>
+      <div class="steps">
+        <div class="step-row">
+          <div class="step-num">1</div>
+          <div class="step-text"><strong>Download the file</strong> using the button below or at the top of this page</div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">2</div>
+          <div class="step-text"><strong>Open in a text editor</strong> (VS Code, Notepad, TextEdit) and copy all the code</div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">3</div>
+          <div class="step-text"><strong>Paste into a custom HTML block</strong> on your website platform</div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">4</div>
+          <div class="step-text"><strong>Update the CTA email</strong> — search for <code style="background:var(--gray-light);padding:1px 5px;border-radius:4px;font-size:11px">hello@yourpractice.com</code> and replace with yours</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PLATFORMS -->
+    <div class="info-card">
+      <div class="info-card-label">Works on all major platforms</div>
+      <div class="platform-grid">
+        <div class="platform-chip">Squarespace</div>
+        <div class="platform-chip">Webflow</div>
+        <div class="platform-chip">WordPress</div>
+        <div class="platform-chip">Wix</div>
+        <div class="platform-chip">Kajabi</div>
+        <div class="platform-chip">Kartra</div>
+        <div class="platform-chip">Shopify</div>
+        <div class="platform-chip">Any HTML page</div>
+      </div>
+    </div>
+
+    <!-- EMBED CODE -->
+    <div class="info-card">
+      <div class="info-card-label">Quick embed snippet</div>
+      <p style="font-size:13px;color:var(--gray);margin-bottom:10px;line-height:1.6">If hosting the file yourself, use this iframe to embed it on any page:</p>
+      <div class="code-wrap">
+        <div class="code-bar">
+          <span class="code-bar-label">embed.html</span>
+          <button class="btn-copy" id="copy-btn" onclick="copyEmbed()">Copy</button>
+        </div>
+        <div class="code-body" id="embed-code">&lt;iframe
+  src="physician_wellness_quiz_v2.html"
+  width="100%"
+  height="800"
+  frameborder="0"
+  style="border:none;border-radius:12px"&gt;
+&lt;/iframe&gt;</div>
+      </div>
+    </div>
+
+    <!-- DOWNLOAD CTA -->
+    <div class="cta-card">
+      <h3>Ready to go live?</h3>
+      <p>Download the complete quiz file — everything is self-contained, no dependencies needed.</p>
+      <button class="btn-download" onclick="downloadQuiz()">⬇ Download quiz file</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">Copied to clipboard!</div>
+
+<script>
+const QUIZ_HTML = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physician Leadership & Wellness Self-Assessment</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600;1,900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1f3c;
+    --navy-mid: #1a2f52;
+    --teal: #0a7c6e;
+    --teal-light: #e6f4f2;
+    --teal-mid: #0fb49f;
+    --gold: #c9a84c;
+    --gold-light: #fdf6e8;
+    --cream: #faf8f4;
+    --white: #ffffff;
+    --gray: #5a6272;
+    --gray-light: #f0eee9;
+    --border: #e4e1db;
+    --danger: #c0392b;
+    --danger-light: #fdf0ee;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--navy); min-height: 100vh; display: flex; flex-direction: column; align-items: center; }
+  .site-header { width: 100%; background: var(--navy); padding: 56px 24px 48px; text-align: center; position: relative; overflow: hidden; }
+  .site-header::before { content: ''; position: absolute; top: -80px; left: 50%; transform: translateX(-50%); width: 600px; height: 300px; border-radius: 50%; background: radial-gradient(ellipse, rgba(10,124,110,0.22) 0%, transparent 70%); }
+  .header-tag { display: inline-block; background: rgba(201,168,76,0.15); color: var(--gold); font-size: 11px; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase; padding: 5px 16px; border-radius: 20px; margin-bottom: 20px; border: 1px solid rgba(201,168,76,0.25); }
+  .site-header h1 { font-family: 'Playfair Display', serif; font-size: clamp(28px, 5vw, 46px); font-weight: 900; color: var(--white); line-height: 1.1; margin-bottom: 16px; position: relative; }
+  .site-header h1 em { font-style: italic; color: var(--teal-mid); }
+  .site-header p { font-size: 15px; color: rgba(255,255,255,0.58); max-width: 480px; margin: 0 auto; line-height: 1.7; font-weight: 300; }
+  .progress-wrap { width: 100%; max-width: 680px; padding: 28px 24px 0; }
+  .progress-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--gray); margin-bottom: 8px; }
+  .progress-track { height: 3px; background: var(--border); border-radius: 2px; }
+  .progress-fill { height: 3px; background: var(--teal); border-radius: 2px; transition: width 0.5s ease; }
+  .main-card { width: 100%; max-width: 680px; padding: 24px; }
+  .section-badge { font-size: 10.5px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--teal); margin-bottom: 6px; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: var(--navy); margin-bottom: 6px; line-height: 1.2; }
+  .section-desc { font-size: 13.5px; color: var(--gray); margin-bottom: 20px; line-height: 1.6; }
+  .scoring-note { background: var(--gold-light); border: 1px solid rgba(201,168,76,0.25); border-radius: 10px; padding: 12px 16px; font-size: 12.5px; color: var(--gray); margin-bottom: 20px; line-height: 1.6; }
+  .scoring-note strong { color: var(--navy); font-weight: 500; }
+  .q-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin-bottom: 12px; transition: border-color 0.2s; }
+  .q-card.answered { border-color: rgba(10,124,110,0.3); }
+  .q-text { font-size: 14px; color: var(--navy); margin-bottom: 14px; line-height: 1.5; font-weight: 400; }
+  .rating-row { display: flex; align-items: center; gap: 8px; }
+  .rating-lbl { font-size: 10.5px; color: var(--gray); line-height: 1.3; min-width: 52px; flex-shrink: 0; }
+  .rating-lbl.right { text-align: right; }
+  .rating-btns { display: flex; gap: 6px; flex: 1; justify-content: center; }
+  .r-btn { width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid var(--border); background: var(--gray-light); font-size: 13px; font-weight: 500; color: var(--gray); cursor: pointer; transition: all 0.15s; display: flex; align-items: center; justify-content: center; font-family: 'DM Sans', sans-serif; }
+  .r-btn:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-light); }
+  .r-btn.sel { border-color: var(--teal); background: var(--teal); color: var(--white); transform: scale(1.08); }
+  .reflect-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin-bottom: 12px; }
+  .reflect-card textarea { width: 100%; border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; font-size: 13.5px; color: var(--navy); background: var(--gray-light); resize: vertical; min-height: 90px; font-family: 'DM Sans', sans-serif; margin-top: 12px; line-height: 1.6; transition: border-color 0.2s; }
+  .reflect-card textarea:focus { outline: none; border-color: var(--teal); background: var(--white); }
+  .mc-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin-bottom: 12px; }
+  .mc-options { display: flex; flex-direction: column; gap: 7px; margin-top: 14px; }
+  .mc-btn { display: flex; align-items: center; gap: 12px; padding: 11px 15px; border-radius: 9px; border: 1px solid var(--border); background: var(--gray-light); font-size: 13.5px; color: var(--navy); cursor: pointer; text-align: left; transition: all 0.15s; font-family: 'DM Sans', sans-serif; font-weight: 400; }
+  .mc-btn:hover { border-color: var(--teal); background: var(--teal-light); color: var(--teal); }
+  .mc-btn.sel { border-color: var(--teal); background: var(--teal-light); color: var(--teal); font-weight: 500; }
+  .mc-key { font-size: 11px; font-weight: 600; color: var(--gray); min-width: 18px; flex-shrink: 0; }
+  .mc-btn.sel .mc-key { color: var(--teal); }
+  .nav-row { display: flex; align-items: center; justify-content: space-between; margin-top: 20px; gap: 12px; }
+  .btn-back { background: transparent; border: 1px solid var(--border); border-radius: 9px; padding: 10px 22px; font-size: 13.5px; color: var(--gray); cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.15s; }
+  .btn-back:hover { background: var(--gray-light); }
+  .step-ct { font-size: 12px; color: var(--gray); }
+  .btn-next { background: var(--teal); border: none; border-radius: 9px; padding: 11px 26px; font-size: 13.5px; font-weight: 500; color: var(--white); cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.2s; margin-left: auto; }
+  .btn-next:hover { background: #0a6e62; }
+  .btn-next:disabled { opacity: 0.35; cursor: not-allowed; }
+  .gate-wrap { text-align: center; padding: 8px 0; }
+  .gate-icon { width: 56px; height: 56px; background: var(--teal-light); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; }
+  .gate-icon svg { width: 26px; height: 26px; stroke: var(--teal); }
+  .gate-wrap h2 { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+  .gate-wrap p { font-size: 13.5px; color: var(--gray); line-height: 1.65; max-width: 400px; margin: 0 auto 28px; }
+  .gate-form { display: flex; flex-direction: column; gap: 12px; max-width: 400px; margin: 0 auto; text-align: left; }
+  .field-group { display: flex; flex-direction: column; gap: 5px; }
+  .field-label { font-size: 12px; font-weight: 500; color: var(--navy); letter-spacing: 0.3px; }
+  .field-input { border: 1px solid var(--border); border-radius: 9px; padding: 11px 14px; font-size: 14px; color: var(--navy); background: var(--white); font-family: 'DM Sans', sans-serif; transition: border-color 0.2s; width: 100%; }
+  .field-input:focus { outline: none; border-color: var(--teal); }
+  .field-input.error { border-color: var(--danger); }
+  .field-error { font-size: 11.5px; color: var(--danger); display: none; }
+  .field-error.show { display: block; }
+  .specialty-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .field-select { border: 1px solid var(--border); border-radius: 9px; padding: 11px 14px; font-size: 14px; color: var(--navy); background: var(--white); font-family: 'DM Sans', sans-serif; width: 100%; cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235a6272' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 32px; transition: border-color 0.2s; }
+  .field-select:focus { outline: none; border-color: var(--teal); }
+  .privacy-note { font-size: 11.5px; color: var(--gray); text-align: center; line-height: 1.5; }
+  .btn-unlock { background: var(--navy); border: none; border-radius: 10px; padding: 14px 24px; font-size: 14px; font-weight: 500; color: var(--white); cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.2s; width: 100%; margin-top: 4px; }
+  .btn-unlock:hover { background: var(--navy-mid); transform: translateY(-1px); }
+  .result-profile { background: var(--navy); border-radius: 14px; padding: 28px 28px 24px; margin-bottom: 16px; position: relative; overflow: hidden; }
+  .result-profile::before { content: ''; position: absolute; top: -60px; right: -60px; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle, rgba(10,124,110,0.3) 0%, transparent 70%); }
+  .profile-tag { font-size: 10.5px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--teal-mid); margin-bottom: 8px; display: block; }
+  .profile-name { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 900; color: var(--white); margin-bottom: 10px; line-height: 1.15; position: relative; z-index: 1; }
+  .profile-desc { font-size: 14px; color: rgba(255,255,255,0.65); line-height: 1.7; font-weight: 300; position: relative; z-index: 1; }
+  .score-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+  .score-box { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+  .score-box-lbl { font-size: 11px; color: var(--gray); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px; }
+  .score-box-num { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 700; color: var(--navy); line-height: 1; }
+  .score-box-sub { font-size: 12px; color: var(--gray); margin-top: 4px; }
+  .bars-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin-bottom: 16px; }
+  .bar-section-lbl { font-size: 11px; color: var(--gray); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 14px; }
+  .bar-row { margin-bottom: 14px; }
+  .bar-row:last-child { margin-bottom: 0; }
+  .bar-meta { display: flex; justify-content: space-between; margin-bottom: 6px; }
+  .bar-name { font-size: 13px; color: var(--navy); }
+  .bar-val { font-size: 13px; color: var(--gray); }
+  .bar-track { height: 6px; background: var(--gray-light); border-radius: 3px; }
+  .bar-fill { height: 6px; border-radius: 3px; background: var(--teal); transition: width 0.8s ease; }
+  .focus-card { background: var(--teal-light); border: 1px solid rgba(10,124,110,0.2); border-radius: 12px; padding: 16px 20px; margin-bottom: 16px; }
+  .focus-lbl { font-size: 11px; color: var(--teal); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; margin-bottom: 6px; }
+  .focus-text { font-size: 13.5px; color: var(--teal); font-weight: 500; line-height: 1.5; }
+  .reflect-result { background: var(--white); border: 1px solid var(--border); border-left: 3px solid var(--gold); border-radius: 0 10px 10px 0; padding: 14px 16px; margin-bottom: 16px; }
+  .reflect-result-lbl { font-size: 11px; color: var(--gray); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+  .reflect-result-text { font-size: 13.5px; color: var(--navy); font-style: italic; line-height: 1.6; }
+  .cta-section { background: var(--gold-light); border: 1px solid rgba(201,168,76,0.3); border-radius: 12px; padding: 22px; text-align: center; margin-bottom: 12px; }
+  .cta-title { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .cta-body { font-size: 13px; color: var(--gray); margin-bottom: 16px; line-height: 1.6; }
+  .btn-cta { background: var(--navy); border: none; border-radius: 9px; padding: 12px 28px; font-size: 14px; font-weight: 500; color: var(--white); cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.2s; display: inline-block; text-decoration: none; }
+  .btn-cta:hover { background: var(--navy-mid); }
+  .btn-retake { background: transparent; border: 1px solid var(--border); border-radius: 9px; padding: 10px 22px; font-size: 13px; color: var(--gray); cursor: pointer; font-family: 'DM Sans', sans-serif; display: block; margin: 0 auto; transition: all 0.15s; }
+  .btn-retake:hover { background: var(--gray-light); }
+  .footer { width: 100%; text-align: center; padding: 32px 24px; font-size: 12px; color: var(--gray); line-height: 1.6; border-top: 1px solid var(--border); margin-top: 16px; }
+  @media (max-width: 520px) { .rating-lbl { display: none; } .specialty-row { grid-template-columns: 1fr; } .score-grid { grid-template-columns: 1fr; } .r-btn { width: 34px; height: 34px; font-size: 12px; } }
+<\/style>
+<\/head>
+<body>
+<header class="site-header">
+  <div class="header-tag">Free Self-Assessment<\/div>
+  <h1>Physician Leadership &<br><em>Wellness<\/em> Self-Assessment<\/h1>
+  <p>Three evidence-backed sections. Personalized results and coaching profile delivered in under 5 minutes.<\/p>
+<\/header>
+<div class="progress-wrap">
+  <div class="progress-meta"><span id="progress-label">Section 1 of 3<\/span><span id="progress-pct">0% complete<\/span><\/div>
+  <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"><\/div><\/div>
+<\/div>
+<div class="main-card" id="main-card"><\/div>
+<footer class="footer">&copy; 2025 &middot; Physician Leadership & Wellness Assessment &middot; All rights reserved<br>Your information is confidential and will never be shared or sold.<\/footer>
+<script>
+const sections=[{id:'s1',badge:'Section 1 of 3',title:'Stress & burnout awareness',desc:'Rate each statement from 1 (strongly disagree) to 5 (strongly agree). Be honest — this is for you.',type:'rating',scoring:[{range:'Mostly 1–2',label:'Possible disengagement or burnout risk'},{range:'Mostly 3',label:'Moderate stress — wellness support may help'},{range:'Mostly 4–5',label:'Strong resilience and engagement'}],questions:[{id:'s1q1',text:'I feel emotionally drained at the end of most workdays.',reverse:true},{id:'s1q2',text:'I find it difficult to disconnect from work during personal time.',reverse:true},{id:'s1q3',text:'I feel energized by the work I do.',reverse:false},{id:'s1q4',text:'I have enough time to recover mentally and physically between shifts.',reverse:false},{id:'s1q5',text:'I often feel overwhelmed by administrative responsibilities.',reverse:true},{id:'s1q6',text:'I feel supported by my workplace leadership.',reverse:false},{id:'s1q7',text:'I can recognize early signs of burnout in myself.',reverse:false},{id:'s1q8',text:'I feel fulfilled in my career overall.',reverse:false}]},{id:'s2',badge:'Section 2 of 3',title:'Leadership wellness check',desc:'Rate each statement from 1 (strongly disagree) to 5 (strongly agree).',type:'rating',reflect:{id:'reflect',text:'What is one area of leadership that currently feels most challenging?'},questions:[{id:'s2q1',text:'I communicate effectively even under pressure.',reverse:false},{id:'s2q2',text:'I feel confident navigating workplace conflict.',reverse:false},{id:'s2q3',text:'I have clarity around my professional goals.',reverse:false},{id:'s2q4',text:'I feel aligned with my personal values in my work.',reverse:false},{id:'s2q5',text:'I delegate appropriately when needed.',reverse:false},{id:'s2q6',text:'I have trusted mentors or peers I can turn to.',reverse:false},{id:'s2q7',text:'I prioritize my own wellness as much as patient care.',reverse:false},{id:'s2q8',text:'I feel prepared for future leadership opportunities.',reverse:false}]},{id:'s3',badge:'Section 3 of 3',title:'Career fulfillment & legacy',desc:'Choose the answer that best fits where you are right now.',type:'mc',questions:[{id:'mc1',text:'What motivates you most in medicine?',options:[{key:'A',text:'Helping patients directly',profile:'resilient'},{key:'B',text:'Teaching and mentoring',profile:'legacy'},{key:'C',text:'Leadership and systems change',profile:'emerging'},{key:'D',text:'Research and innovation',profile:'legacy'},{key:'E',text:'Work-life balance and stability',profile:'recalibrator'}]},{id:'mc2',text:'Which statement best describes your current career stage?',options:[{key:'A',text:'Exploring direction',profile:'recalibrator'},{key:'B',text:'Building expertise',profile:'resilient'},{key:'C',text:'Leading teams or departments',profile:'emerging'},{key:'D',text:'Reevaluating priorities',profile:'recalibrator'},{key:'E',text:'Planning a long-term legacy',profile:'legacy'}]},{id:'mc3',text:'How often do you reflect on the impact you want to leave behind?',options:[{key:'A',text:'Rarely',profile:'resilient'},{key:'B',text:'Occasionally',profile:'resilient'},{key:'C',text:'Often',profile:'emerging'},{key:'D',text:'Constantly',profile:'legacy'}]},{id:'mc4',text:'Which area would most benefit from coaching support?',options:[{key:'A',text:'Burnout prevention',profile:'resilient'},{key:'B',text:'Communication skills',profile:'emerging'},{key:'C',text:'Career transitions',profile:'recalibrator'},{key:'D',text:'Leadership development',profile:'emerging'},{key:'E',text:'Work-life integration',profile:'recalibrator'}]}]}];
+const profiles={resilient:{name:'The Resilient Caregiver',desc:"You remain deeply connected to patient care but may need stronger boundaries and recovery practices to sustain long-term wellness. Coaching can help you build sustainable rhythms so your dedication doesn't come at the cost of your own health.",focus:'Burnout prevention · Boundary setting · Recovery practices'},emerging:{name:'The Emerging Leader',desc:'You are stepping into broader influence and may benefit from coaching around confidence, communication, and strategic leadership. The shift from clinician to leader is a skill set — coaching accelerates it.',focus:'Leadership presence · Conflict navigation · Strategic communication'},recalibrator:{name:'The Recalibrator',desc:"You may be reassessing priorities, purpose, or balance. Coaching can help clarify what comes next — whether that's a pivot, a deeper commitment, or a more intentional path forward.",focus:'Career clarity · Values alignment · Purpose & direction'},legacy:{name:'The Legacy Builder',desc:'You are thinking beyond day-to-day responsibilities and considering the long-term impact you want to leave on patients, colleagues, and healthcare systems.',focus:'Systems leadership · Mentorship strategy · Long-term impact'}};
+let answers={},mcAnswers={},reflectText='',leadData={},step=0;
+const TOTAL_STEPS=5;
+function setProgress(label,pct){document.getElementById('progress-fill').style.width=pct+'%';document.getElementById('progress-label').textContent=label;document.getElementById('progress-pct').textContent=Math.round(pct)+'% complete';}
+function allRated(sec){return sec.questions.every(q=>answers[q.id]!==undefined);}
+function allMC(sec){return sec.questions.every(q=>mcAnswers[q.id]!==undefined);}
+function render(){const card=document.getElementById('main-card');if(step<sections.length){const sec=sections[step];setProgress(sec.badge,Math.round((step/TOTAL_STEPS)*100));if(sec.type==='rating')renderRating(card,sec);else renderMC(card,sec);}else if(step===sections.length){setProgress('Almost there — unlock your results',Math.round((step/TOTAL_STEPS)*100));renderGate(card);}else{setProgress('Your results',100);renderResults(card);}window.scrollTo({top:0,behavior:'smooth'});}
+function renderRating(card,sec){const scored=sec.questions.filter(q=>answers[q.id]).length;let scoringHtml=sec.scoring?'<div class="scoring-note">'+sec.scoring.map(s=>'<strong>'+s.range+':</strong> '+s.label).join(' &nbsp;&middot;&nbsp; ')+'<\/div>':'';let qs=sec.questions.map((q,i)=>{const v=answers[q.id]||null;const btns=[1,2,3,4,5].map(n=>'<button class="r-btn'+(v===n?' sel':'')+'" onclick="rate(\''+q.id+'\','+n+')" type="button">'+n+'<\/button>').join('');return'<div class="q-card'+(v?' answered':'')+'" id="qb-'+q.id+'"><div class="q-text">'+(i+1)+'. '+q.text+'<\/div><div class="rating-row"><div class="rating-lbl">Strongly<br>disagree<\/div><div class="rating-btns">'+btns+'<\/div><div class="rating-lbl right">Strongly<br>agree<\/div><\/div><\/div>';}).join('');let reflectHtml=sec.reflect?'<div class="reflect-card"><div class="q-text">'+sec.reflect.text+'<\/div><textarea placeholder="Write your thoughts here..." onchange="reflectText=this.value">'+reflectText+'<\/textarea><\/div>':'';card.innerHTML='<div class="section-badge">'+sec.badge+'<\/div><div class="section-title">'+sec.title+'<\/div><div class="section-desc">'+sec.desc+'<\/div>'+scoringHtml+qs+reflectHtml+'<div class="nav-row">'+(step>0?'<button class="btn-back" onclick="goBack()" type="button">\u2190 Back<\/button>':'<span><\/span>')+'<span class="step-ct" id="step-ct">'+scored+' of '+sec.questions.length+' answered<\/span><button class="btn-next" id="btn-next" onclick="goNext()" type="button" '+(allRated(sec)?'':'disabled')+'>'+(step<sections.length-1?'Next section \u2192':'Final section \u2192')+'<\/button><\/div>';}
+function rate(id,val){answers[id]=val;document.querySelectorAll('#qb-'+id+' .r-btn').forEach((b,i)=>b.classList.toggle('sel',i+1===val));document.getElementById('qb-'+id).classList.add('answered');const sec=sections[step];const scored=sec.questions.filter(q=>answers[q.id]).length;const ct=document.getElementById('step-ct');if(ct)ct.textContent=scored+' of '+sec.questions.length+' answered';const btn=document.getElementById('btn-next');if(btn)btn.disabled=!allRated(sec);}
+function renderMC(card,sec){let qs=sec.questions.map((q,i)=>{const sel=mcAnswers[q.id]||null;const opts=q.options.map(o=>'<button class="mc-btn'+(sel===o.key?' sel':'')+'" onclick="selectMC(\''+q.id+'\',\''+o.key+'\')" type="button"><span class="mc-key">'+o.key+'.<\/span>'+o.text+'<\/button>').join('');return'<div class="mc-card"><div class="q-text">'+(i+1)+'. '+q.text+'<\/div><div class="mc-options">'+opts+'<\/div><\/div>';}).join('');card.innerHTML='<div class="section-badge">'+sec.badge+'<\/div><div class="section-title">'+sec.title+'<\/div><div class="section-desc">'+sec.desc+'<\/div>'+qs+'<div class="nav-row"><button class="btn-back" onclick="goBack()" type="button">\u2190 Back<\/button><span class="step-ct" id="step-ct">'+Object.keys(mcAnswers).length+' of '+sec.questions.length+' answered<\/span><button class="btn-next" id="btn-next" onclick="goNext()" type="button" '+(allMC(sec)?'':'disabled')+'>Unlock my results \u2192<\/button><\/div>';}
+function selectMC(id,key){mcAnswers[id]=key;renderMC(document.getElementById('main-card'),sections[step]);}
+function renderGate(card){card.innerHTML='<div class="gate-wrap"><div class="gate-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"\/><\/svg><\/div><h2>Your results are ready<\/h2><p>Enter your details below to unlock your personalized coaching profile and score breakdown.<\/p><div class="gate-form" id="gate-form"><div class="specialty-row"><div class="field-group"><label class="field-label">First name *<\/label><input class="field-input" type="text" id="g-fname" placeholder="Dr. Sarah" \/><span class="field-error" id="err-fname">Please enter your first name<\/span><\/div><div class="field-group"><label class="field-label">Last name *<\/label><input class="field-input" type="text" id="g-lname" placeholder="Johnson" \/><span class="field-error" id="err-lname">Please enter your last name<\/span><\/div><\/div><div class="field-group"><label class="field-label">Email address *<\/label><input class="field-input" type="email" id="g-email" placeholder="you@hospital.com" \/><span class="field-error" id="err-email">Please enter a valid email address<\/span><\/div><div class="specialty-row"><div class="field-group"><label class="field-label">Specialty<\/label><select class="field-select" id="g-specialty"><option value="">Select specialty<\/option><option>Internal Medicine<\/option><option>Family Medicine<\/option><option>Surgery<\/option><option>Pediatrics<\/option><option>Emergency Medicine<\/option><option>Psychiatry<\/option><option>Ob\/Gyn<\/option><option>Anesthesiology<\/option><option>Radiology<\/option><option>Oncology<\/option><option>Cardiology<\/option><option>Neurology<\/option><option>Other<\/option><\/select><\/div><div class="field-group"><label class="field-label">Career stage<\/label><select class="field-select" id="g-stage"><option value="">Select stage<\/option><option>Medical student<\/option><option>Resident \/ Fellow<\/option><option>Early career (1\u20135 yrs)<\/option><option>Mid-career (6\u201315 yrs)<\/option><option>Senior physician (15+ yrs)<\/option><option>Physician leader \/ CMO<\/option><\/select><\/div><\/div><p class="privacy-note">\uD83D\uDD12 Your information is private and will never be sold or shared.<\/p><button class="btn-unlock" onclick="submitGate()" type="button">Reveal my coaching profile \u2192<\/button><\/div><\/div><div class="nav-row" style="margin-top:20px"><button class="btn-back" onclick="goBack()" type="button">\u2190 Back<\/button><\/div>';}
+function submitGate(){const fname=document.getElementById('g-fname').value.trim();const lname=document.getElementById('g-lname').value.trim();const email=document.getElementById('g-email').value.trim();const specialty=document.getElementById('g-specialty').value;const stage=document.getElementById('g-stage').value;let valid=true;if(!fname){document.getElementById('err-fname').classList.add('show');document.getElementById('g-fname').classList.add('error');valid=false;}else{document.getElementById('err-fname').classList.remove('show');document.getElementById('g-fname').classList.remove('error');}if(!lname){document.getElementById('err-lname').classList.add('show');document.getElementById('g-lname').classList.add('error');valid=false;}else{document.getElementById('err-lname').classList.remove('show');document.getElementById('g-lname').classList.remove('error');}const emailRe=/^[^\s@]+@[^\s@]+[.][^\s@]+$/;if(!email||!emailRe.test(email)){document.getElementById('err-email').classList.add('show');document.getElementById('g-email').classList.add('error');valid=false;}else{document.getElementById('err-email').classList.remove('show');document.getElementById('g-email').classList.remove('error');}if(!valid)return;leadData={fname,lname,email,specialty,stage};const payload={...leadData,s1_score:calcS1(),s2_score:calcS2(),profile:getProfile(),reflect:reflectText,submitted_at:new Date().toISOString()};console.log('Lead captured:',payload);step++;render();}
+function calcS1(){const sec=sections[0];let t=0,c=0;sec.questions.forEach(q=>{if(answers[q.id]!==undefined){let v=answers[q.id];if(q.reverse)v=6-v;t+=v;c++;}});return c?Math.round((t/c)*10)/10:0;}
+function calcS2(){const sec=sections[1];let t=0,c=0;sec.questions.forEach(q=>{if(answers[q.id]!==undefined){t+=answers[q.id];c++;}});return c?Math.round((t/c)*10)/10:0;}
+function getProfile(){const votes={resilient:0,emerging:0,recalibrator:0,legacy:0};sections[2].questions.forEach(q=>{const sel=mcAnswers[q.id];if(sel){const o=q.options.find(x=>x.key===sel);if(o)votes[o.profile]++;}});return Object.entries(votes).sort((a,b)=>b[1]-a[1])[0][0];}
+function renderResults(card){const s1=calcS1(),s2=calcS2(),prof=getProfile();const p=profiles[prof];const s1pct=Math.round(((s1-1)/4)*100);const s2pct=Math.round(((s2-1)/4)*100);const fname=leadData.fname||'';let reflectHtml=reflectText?'<div class="reflect-result"><div class="reflect-result-lbl">Your reflection<\/div><div class="reflect-result-text">\"'+reflectText+'\"<\/div><\/div>':'';card.innerHTML='<div class="result-profile"><span class="profile-tag">Your coaching profile'+(fname?' \u00b7 '+fname:'')+'<\/span><div class="profile-name">'+p.name+'<\/div><div class="profile-desc">'+p.desc+'<\/div><\/div><div class="score-grid"><div class="score-box"><div class="score-box-lbl">Burnout & wellness<\/div><div class="score-box-num">'+s1+'<span style="font-size:16px;font-family:DM Sans,sans-serif;font-weight:300;color:var(--gray)">/5<\/span><\/div><div class="score-box-sub">'+(s1>=4?'Strong resilience':s1>=3?'Moderate stress':'Higher burnout risk')+'<\/div><\/div><div class="score-box"><div class="score-box-lbl">Leadership wellness<\/div><div class="score-box-num">'+s2+'<span style="font-size:16px;font-family:DM Sans,sans-serif;font-weight:300;color:var(--gray)">/5<\/span><\/div><div class="score-box-sub">'+(s2>=4?'Confident & aligned':s2>=3?'Growing confidence':'Development opportunity')+'<\/div><\/div><\/div><div class="bars-card"><div class="bar-section-lbl">Score breakdown<\/div><div class="bar-row"><div class="bar-meta"><span class="bar-name">Stress & burnout awareness<\/span><span class="bar-val">'+s1+'/5<\/span><\/div><div class="bar-track"><div class="bar-fill" style="width:'+s1pct+'%"><\/div><\/div><\/div><div class="bar-row"><div class="bar-meta"><span class="bar-name">Leadership wellness<\/span><span class="bar-val">'+s2+'/5<\/span><\/div><div class="bar-track"><div class="bar-fill" style="width:'+s2pct+'%"><\/div><\/div><\/div><\/div><div class="focus-card"><div class="focus-lbl">Recommended coaching focus areas<\/div><div class="focus-text">'+p.focus+'<\/div><\/div>'+reflectHtml+'<div class="cta-section"><div class="cta-title">Ready to go deeper?<\/div><div class="cta-body">A physician coach can help you turn these insights into real, lasting change.<\/div><a class="btn-cta" href="mailto:hello@yourpractice.com?subject=Coaching%20Inquiry%20-%20'+encodeURIComponent(p.name)+'">Book a free discovery call \u2192<\/a><\/div><button class="btn-retake" onclick="retake()" type="button">Retake the assessment<\/button>';}
+function goNext(){step++;render();}
+function goBack(){if(step>0){step--;render();}}
+function retake(){answers={};mcAnswers={};reflectText='';leadData={};step=0;render();}
+render();
+<\/script>
+<\/body>
+<\/html>`;
+
+document.getElementById('quiz-frame').srcdoc = QUIZ_HTML;
+
+function openFullPreview() { window.open("physician_wellness_quiz_v2.html", "_blank"); }
+  const blob = new Blob([QUIZ_HTML], {type: 'text/html'});
+  const url = URL.createObjectURL(blob);
+  window.open(url, '_blank');
+}
+
+function downloadQuiz() {
+  const blob = new Blob([QUIZ_HTML], {type: 'text/html'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'physician_wellness_quiz_v2.html';
+  a.click();
+  showToast('Download started!');
+}
+
+function copyEmbed() {
+  const code = document.getElementById('embed-code').textContent;
+  navigator.clipboard.writeText(code).then(() => {
+    const btn = document.getElementById('copy-btn');
+    if (btn) { btn.textContent = 'Copied!'; btn.classList.add('copied'); setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000); }
+    showToast('Embed code copied!');
+  });
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+</script>
+</body>
+</html>

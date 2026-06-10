@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physician Coaching: The Evidence</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1f3c;
+    --teal: #0a7c6e;
+    --teal-light: #0fb49f;
+    --gold: #c9a84c;
+    --cream: #faf7f2;
+    --white: #ffffff;
+    --gray: #5a6272;
+    --light-gray: #eef1f5;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    width: 850px;
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--navy);
+    padding: 44px 56px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(10,124,110,0.35) 0%, transparent 70%);
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 40%;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.15) 0%, transparent 70%);
+  }
+  .header-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--teal-light);
+    margin-bottom: 14px;
+  }
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.1;
+    max-width: 520px;
+  }
+  .header h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .header-sub {
+    font-size: 15px;
+    color: rgba(255,255,255,0.65);
+    margin-top: 14px;
+    font-weight: 300;
+    max-width: 480px;
+    line-height: 1.6;
+  }
+
+  /* BODY */
+  .body {
+    padding: 44px 56px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  /* CRISIS STRIP */
+  .crisis-strip {
+    grid-column: 1 / -1;
+    background: var(--navy);
+    border-radius: 10px;
+    padding: 24px 32px;
+    display: flex;
+    gap: 0;
+    align-items: stretch;
+  }
+  .crisis-stat {
+    flex: 1;
+    text-align: center;
+    padding: 0 20px;
+    border-right: 1px solid rgba(255,255,255,0.12);
+  }
+  .crisis-stat:last-child { border-right: none; }
+  .crisis-stat .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .crisis-stat .label {
+    font-size: 11.5px;
+    color: rgba(255,255,255,0.65);
+    margin-top: 6px;
+    line-height: 1.4;
+    font-weight: 300;
+  }
+  .crisis-stat .label strong {
+    color: rgba(255,255,255,0.9);
+    font-weight: 500;
+  }
+
+  /* SECTION CARDS */
+  .card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 28px 28px 24px;
+    border-top: 3px solid var(--teal);
+  }
+  .card.gold-top { border-top-color: var(--gold); }
+  .card.full { grid-column: 1 / -1; }
+
+  .card-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 14px;
+  }
+  .card.gold-top .card-label { color: var(--gold); }
+
+  .card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 16px;
+    line-height: 1.25;
+  }
+
+  /* FINDINGS LIST */
+  .finding {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 14px;
+    align-items: flex-start;
+  }
+  .finding:last-child { margin-bottom: 0; }
+  .finding-icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    background: #e8f5f3;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 14px;
+  }
+  .finding-text {
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 1.55;
+  }
+  .finding-text strong { color: var(--navy); font-weight: 500; }
+
+  /* BIG STAT BLOCK */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .stat-box {
+    background: var(--light-gray);
+    border-radius: 8px;
+    padding: 18px 16px;
+    text-align: center;
+  }
+  .stat-box .big {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--teal);
+    line-height: 1;
+  }
+  .stat-box .big.gold { color: var(--gold); }
+  .stat-box .desc {
+    font-size: 11.5px;
+    color: var(--gray);
+    margin-top: 5px;
+    line-height: 1.4;
+  }
+
+  /* OUTCOMES LIST */
+  .outcomes-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .outcome-chip {
+    background: #e8f5f3;
+    color: var(--teal);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  /* QUOTE */
+  .pull-quote {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, var(--teal) 0%, #0a5a51 100%);
+    border-radius: 12px;
+    padding: 30px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .pull-quote::before {
+    content: '"';
+    position: absolute;
+    top: -10px; left: 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 120px;
+    color: rgba(255,255,255,0.12);
+    line-height: 1;
+  }
+  .pull-quote p {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-style: italic;
+    color: var(--white);
+    line-height: 1.6;
+    position: relative;
+    z-index: 1;
+  }
+  .pull-quote cite {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-style: normal;
+    font-size: 11.5px;
+    color: rgba(255,255,255,0.65);
+    margin-top: 12px;
+    letter-spacing: 0.5px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* FOOTER */
+  .footer {
+    background: var(--navy);
+    padding: 22px 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-cta {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-style: italic;
+    color: var(--white);
+  }
+  .footer-cta span { color: var(--gold); }
+  .footer-note {
+    font-size: 10.5px;
+    color: rgba(255,255,255,0.4);
+    text-align: right;
+    line-height: 1.5;
+    max-width: 260px;
+  }
+
+  hr.divider {
+    border: none;
+    border-top: 1px solid var(--light-gray);
+    margin: 14px 0;
+  }
+
+  @media print {
+    body { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-eyebrow">Evidence-Based Brief · 2024–2025</div>
+  <h1>Physician Coaching<br>Works — <em>Here's the Proof</em></h1>
+  <p class="header-sub">A growing body of peer-reviewed research confirms that professional coaching meaningfully reduces burnout, improves physician well-being, and strengthens the systems in which they lead and care for patients.</p>
+</div>
+
+<!-- BODY -->
+<div class="body">
+
+  <!-- CRISIS STRIP -->
+  <div class="crisis-strip">
+    <div class="crisis-stat">
+      <div class="num">41.9%</div>
+      <div class="label"><strong>of physicians</strong> report at least one symptom of burnout (AMA, 2025)</div>
+    </div>
+    <div class="crisis-stat">
+      <div class="num">$4.6B</div>
+      <div class="label"><strong>annual cost</strong> of physician burnout to the U.S. healthcare system</div>
+    </div>
+    <div class="crisis-stat">
+      <div class="num">2×</div>
+      <div class="label">Burned-out physicians are <strong>twice as likely</strong> to be involved in patient safety incidents</div>
+    </div>
+    <div class="crisis-stat">
+      <div class="num">$500K+</div>
+      <div class="label"><strong>estimated cost</strong> to replace a single physician due to turnover</div>
+    </div>
+  </div>
+
+  <!-- CARD: RCT Evidence -->
+  <div class="card">
+    <div class="card-label">Clinical Evidence</div>
+    <h2>Landmark Studies on Coaching Outcomes</h2>
+    <div class="finding">
+      <div class="finding-icon">📋</div>
+      <div class="finding-text"><strong>JAMA Network Open (2024):</strong> An RCT of 138 physicians found statistically significant reductions in burnout and interpersonal disengagement after just 3 months of peer coaching, alongside improved professional fulfillment and work engagement.</div>
+    </div>
+    <div class="finding">
+      <div class="finding-icon">📋</div>
+      <div class="finding-text"><strong>JGIM (2025):</strong> A UCLA RCT found small-group coaching produced a <strong>29.6% absolute reduction</strong> in burnout rates; one-on-one coaching produced a <strong>13.4% reduction</strong> — compared to an <strong>11.1% increase</strong> in the control group.</div>
+    </div>
+    <div class="finding">
+      <div class="finding-icon">📋</div>
+      <div class="finding-text"><strong>JAMA (2019):</strong> An RCT of 88 physicians across multiple U.S. sites showed coaching significantly decreased emotional exhaustion and burnout while increasing resilience and quality of life.</div>
+    </div>
+  </div>
+
+  <!-- CARD: Systematic Review -->
+  <div class="card gold-top">
+    <div class="card-label">Systematic Review · 2023</div>
+    <h2>What the Broader Literature Shows</h2>
+    <p style="font-size:13px; color:var(--gray); line-height:1.6; margin-bottom:16px;">
+      A 2023 <em>PLoS ONE</em> systematic review by Boet et al. analyzed <strong>14 studies with 1,099 physician participants</strong> — including 5 RCTs at low risk of bias. Every quantitative study reported coaching effectiveness for at least one measured outcome.
+    </p>
+    <hr class="divider">
+    <p style="font-size:12px; color:var(--gray); margin-bottom:10px; font-weight:500; text-transform:uppercase; letter-spacing:1px;">Coaching was shown to improve:</p>
+    <div class="outcomes-list">
+      <span class="outcome-chip">Work/life balance</span>
+      <span class="outcome-chip">Quality of life</span>
+      <span class="outcome-chip">Resilience</span>
+      <span class="outcome-chip">Job satisfaction</span>
+      <span class="outcome-chip">Work engagement</span>
+      <span class="outcome-chip">Self-efficacy</span>
+      <span class="outcome-chip">Psychological capital</span>
+      <span class="outcome-chip">Reduced burnout</span>
+      <span class="outcome-chip">Reduced distress</span>
+    </div>
+  </div>
+
+  <!-- PULL QUOTE -->
+  <div class="pull-quote">
+    <p>Physicians with burnout are twice as likely to be involved in patient safety incidents, to exhibit low professionalism, and to receive low satisfaction ratings from patients — making physician well-being inseparable from quality of care.</p>
+    <cite>— Boet et al., PLoS ONE Systematic Review, 2023</cite>
+  </div>
+
+  <!-- CARD: Residents & Leaders -->
+  <div class="card">
+    <div class="card-label">Residents & Early Career</div>
+    <h2>Coaching Supports Physicians at Every Stage</h2>
+    <div class="finding">
+      <div class="finding-icon">🎓</div>
+      <div class="finding-text">A 2022 JAMA paper on a web-based group coaching program for <strong>female residents</strong> showed significant improvements in reduced emotional exhaustion, imposter syndrome scores, and increased self-compassion.</div>
+    </div>
+    <div class="finding">
+      <div class="finding-icon">🎓</div>
+      <div class="finding-text">ID fellowship coaching data (2024) found that after group coaching sessions, <strong>100% of participants</strong> said they would recommend coaching to peers — and reported better alignment between career and life goals.</div>
+    </div>
+    <div class="finding">
+      <div class="finding-icon">🎓</div>
+      <div class="finding-text">Coaching builds the self-awareness and communication skills that clinical training rarely addresses — especially critical for physicians stepping into leadership roles without formal preparation.</div>
+    </div>
+  </div>
+
+  <!-- CARD: Leadership & ROI -->
+  <div class="card gold-top">
+    <div class="card-label">Financial & Organizational ROI</div>
+    <h2>The Business Case Is Clear</h2>
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div class="big">27%</div>
+        <div class="desc">of medical groups lost a physician to burnout in 2024 (MGMA)</div>
+      </div>
+      <div class="stat-box">
+        <div class="big gold">$979M</div>
+        <div class="desc">annual cost of primary care physician turnover in the U.S. alone (AMA)</div>
+      </div>
+      <div class="stat-box">
+        <div class="big">50.4%</div>
+        <div class="desc">of physicians feel valued by their organization — those who do are far less likely to leave</div>
+      </div>
+      <div class="stat-box">
+        <div class="big gold">6</div>
+        <div class="desc">coaching sessions over 3–4 months is the typical evidence-based intervention window</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-cta">The physician is the <span>system.</span><br>Invest accordingly.</div>
+  <div class="footer-note">Sources: JAMA Network Open 2024 · PLoS ONE 2023 · JGIM 2025 · AMA 2025 · MGMA 2024 · Annals of Internal Medicine. This brief is intended for physician leaders, CMOs, and health system administrators.</div>
+</div>
+
+</body>
+</html>
